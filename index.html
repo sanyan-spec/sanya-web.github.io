@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>พอร์ตโฟลิโอครูสัญญา นาคเจือ - โรงเรียนบัวเชดวิทยา</title>
+    <title>พอร์ตโฟลิโอครูสัญญา นาคเจือ</title>
     <style>
         * {
             margin: 0;
@@ -12,94 +12,90 @@
         }
 
         :root {
-            --primary-color: #208291;
-            --secondary-color: #2fb878;
-            --accent-color: #ffa500;
-            --bg-light: #f5f9fa;
-            --bg-white: #ffffff;
-            --text-dark: #1a3a3a;
-            --text-muted: #666666;
-            --border-color: #e0e0e0;
-            --shadow: 0 2px 8px rgba(0,0,0,0.1);
-            --shadow-hover: 0 4px 16px rgba(32,130,145,0.15);
+            --primary: #0066cc;
+            --primary-dark: #004499;
+            --accent: #00aa66;
+            --accent-light: #00dd88;
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --text: #1a1a1a;
+            --text-light: #666666;
+            --border: #e0e0e0;
         }
 
         body {
-            font-family: 'Prompt', 'Arial', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tahoma', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             line-height: 1.6;
         }
 
         /* Header & Navigation */
         header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #1a6f7f 100%);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 20px 0;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: var(--shadow);
         }
 
-        .header-container {
+        .header-content {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .header-title h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .header-subtitle {
-            font-size: 12px;
-            opacity: 0.9;
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         nav {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            justify-content: flex-end;
         }
 
-        nav button {
+        .nav-btn {
             background: rgba(255,255,255,0.2);
             border: 1px solid rgba(255,255,255,0.3);
             color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
+            padding: 8px 16px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            font-size: 14px;
+            transition: all 0.3s;
         }
 
-        nav button:hover,
-        nav button.active {
-            background: var(--secondary-color);
-            border-color: var(--secondary-color);
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: rgba(255,255,255,0.4);
+            border-color: rgba(255,255,255,0.6);
         }
 
         /* Main Container */
         .container {
             max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
+            margin: 30px auto;
+            padding: 0 20px;
         }
 
-        /* Tabs Section */
-        .tab-content {
+        /* Sections */
+        .section {
             display: none;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.3s;
         }
 
-        .tab-content.active {
+        .section.active {
             display: block;
         }
 
@@ -108,260 +104,145 @@
             to { opacity: 1; }
         }
 
-        /* Home Tab */
-        .home-hero {
-            background: var(--bg-white);
-            border-radius: 12px;
-            padding: 40px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
+        /* Section Cards */
+        .card {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--accent);
         }
 
-        .hero-profile {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Profile Section */
+        .profile-card {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
-            margin: 0 auto 20px;
+            background: var(--bg);
+            border: 3px solid var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 60px;
-            color: white;
+            cursor: pointer;
         }
 
-        .home-hero h2 {
-            font-size: 28px;
-            color: var(--primary-color);
-            margin-bottom: 10px;
+        .profile-info h2 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 24px;
         }
 
-        .home-hero .role {
+        .profile-info p {
+            margin: 5px 0;
+            color: var(--text-light);
             font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
         }
 
-        .home-hero p {
-            color: var(--text-muted);
-            line-height: 1.8;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Cards Grid */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .card {
-            background: var(--bg-white);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .card:hover {
-            box-shadow: var(--shadow-hover);
-            transform: translateY(-5px);
-        }
-
-        .card-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 13px;
-            margin-bottom: 0;
-        }
-
-        /* File Upload Section */
-        .upload-container {
-            background: var(--bg-white);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-        }
-
-        .upload-title {
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .upload-input {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .upload-input input {
-            flex: 1;
-            min-width: 200px;
-            padding: 12px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 13px;
-            font-family: inherit;
-        }
-
-        .upload-input input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(32,130,145,0.1);
-        }
-
-        .upload-input button {
-            padding: 12px 25px;
-            background: var(--secondary-color);
+        .edit-btn,
+        .save-btn,
+        .delete-btn,
+        .add-btn,
+        .download-btn {
+            background: var(--primary);
             color: white;
             border: none;
-            border-radius: 8px;
+            padding: 8px 16px;
+            border-radius: 6px;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            transition: background 0.3s ease;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-top: 10px;
+            margin-right: 8px;
         }
 
-        .upload-input button:hover {
-            background: #27a366;
+        .edit-btn:hover,
+        .save-btn:hover,
+        .add-btn:hover,
+        .download-btn:hover {
+            background: var(--primary-dark);
         }
 
-        .category-select {
+        .delete-btn {
+            background: #dd3333;
+        }
+
+        .delete-btn:hover {
+            background: #bb0000;
+        }
+
+        /* Form Styles */
+        .form-group {
             margin-bottom: 15px;
         }
 
-        .category-select select {
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
             width: 100%;
             padding: 10px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 13px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
             font-family: inherit;
-            background: white;
         }
 
-        /* File List */
-        .files-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
         }
 
-        .file-item {
-            background: var(--bg-light);
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--primary);
             border-radius: 8px;
-            padding: 15px;
+            padding: 30px;
             text-align: center;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .file-item:hover {
-            background: #eef5f7;
-            border-color: var(--primary-color);
-        }
-
-        .file-icon {
-            font-size: 35px;
-            margin-bottom: 10px;
-        }
-
-        .file-name {
-            font-size: 12px;
-            color: var(--text-dark);
-            word-break: break-word;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .file-size {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .file-actions {
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-        }
-
-        .file-btn {
-            padding: 5px 8px;
-            font-size: 11px;
-            border: none;
-            border-radius: 4px;
+            background: rgba(0,102,204,0.02);
             cursor: pointer;
-            transition: all 0.3s ease;
-            flex: 1;
+            transition: all 0.3s;
+            margin: 15px 0;
         }
 
-        .btn-download {
-            background: var(--primary-color);
-            color: white;
+        .file-upload:hover {
+            background: rgba(0,102,204,0.05);
+            border-color: var(--accent);
         }
 
-        .btn-download:hover {
-            background: #1a6f7f;
+        .file-upload input[type="file"] {
+            display: none;
         }
 
-        .btn-delete {
-            background: #ff6b6b;
-            color: white;
+        .file-upload.drag-over {
+            background: rgba(0,102,204,0.1);
+            border-color: var(--accent);
         }
 
-        .btn-delete:hover {
-            background: #ff5252;
-        }
-
-        /* Category Tabs */
-        .category-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .category-tab {
-            padding: 8px 15px;
-            border: 2px solid var(--border-color);
-            background: white;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .category-tab:hover,
-        .category-tab.active {
-            border-color: var(--primary-color);
-            background: var(--primary-color);
-            color: white;
-        }
-
-        /* Gallery View */
-        .gallery-grid {
+        /* Media Gallery */
+        .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 15px;
@@ -369,581 +250,947 @@
         }
 
         .gallery-item {
+            background: var(--bg);
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: var(--bg-light);
-            aspect-ratio: 1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
         }
 
         .gallery-item:hover {
-            transform: scale(1.05);
-            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
         }
 
-        .gallery-item img {
+        .gallery-item img,
+        .gallery-item video {
             width: 100%;
-            height: 100%;
+            height: 150px;
             object-fit: cover;
+            display: block;
         }
 
-        .gallery-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
+        .gallery-item-info {
+            padding: 10px;
         }
 
-        /* Info Cards */
-        .info-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
-        }
-
-        .info-card {
-            background: var(--bg-white);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            border-left: 5px solid var(--secondary-color);
-        }
-
-        .info-card h4 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        .info-card p {
+        .gallery-item-name {
+            font-weight: 500;
             font-size: 13px;
-            color: var(--text-muted);
-            margin: 0;
+            color: var(--text);
+            word-break: break-word;
         }
 
-        /* Section Title */
-        .section-title {
-            color: var(--primary-color);
-            font-size: 22px;
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid var(--secondary-color);
-            display: inline-block;
+        .gallery-item-actions {
+            padding: 8px;
+            display: flex;
+            gap: 5px;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-container {
-                flex-direction: column;
-                gap: 15px;
-            }
+        .gallery-item-actions button {
+            flex: 1;
+            padding: 6px;
+            font-size: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
 
-            nav {
-                width: 100%;
-                justify-content: center;
-            }
+        .gallery-item-actions button:hover {
+            background: var(--accent-light);
+        }
 
-            nav button {
-                flex: 1;
-                min-width: 80px;
-            }
+        .gallery-item-actions .delete-btn {
+            background: #dd3333;
+        }
 
-            .home-hero {
-                padding: 25px;
-            }
+        /* List Items */
+        .list-item {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
+        .list-item-info {
+            flex: 1;
+            min-width: 200px;
+        }
 
-            .upload-input {
-                flex-direction: column;
-            }
+        .list-item-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
 
-            .upload-input input {
-                min-width: 100%;
-            }
+        .list-item-desc {
+            font-size: 13px;
+            color: var(--text-light);
+        }
 
-            .files-list {
-                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            }
+        .list-item-actions {
+            display: flex;
+            gap: 8px;
+        }
 
-            .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            }
+        .list-item-actions button {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
 
-            .container {
-                padding: 15px;
-            }
+        .list-item-actions button:hover {
+            background: var(--primary-dark);
+        }
+
+        .list-item-actions .delete-btn {
+            background: #dd3333;
+        }
+
+        .list-item-actions .delete-btn:hover {
+            background: #bb0000;
         }
 
         /* Modal */
         .modal {
             display: none;
             position: fixed;
-            z-index: 200;
-            left: 0;
             top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal.active {
-            display: flex;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
             align-items: center;
             justify-content: center;
         }
 
+        .modal.active {
+            display: flex;
+        }
+
         .modal-content {
             background: white;
+            border-radius: 8px;
             padding: 30px;
-            border-radius: 12px;
             max-width: 600px;
             width: 90%;
-            max-height: 90vh;
+            max-height: 80vh;
             overflow-y: auto;
-            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
 
-        .modal-close {
-            position: absolute;
-            top: 15px;
-            right: 15px;
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-btn {
             background: none;
             border: none;
-            font-size: 28px;
+            font-size: 24px;
             cursor: pointer;
-            color: var(--text-muted);
+            color: var(--text-light);
         }
 
-        .modal-title {
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            font-size: 13px;
-        }
-
-        .qr-section {
-            text-align: center;
-            margin: 20px 0;
-            padding: 20px;
-            background: var(--bg-light);
-            border-radius: 8px;
-        }
-
-        .qr-section img {
-            max-width: 150px;
-            margin: 10px 0;
-        }
-
-        .stats {
+        /* Stats */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 15px;
-            margin: 20px 0;
-            text-align: center;
+            margin-bottom: 20px;
         }
 
-        .stat-box {
-            background: var(--primary-color);
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             padding: 20px;
             border-radius: 8px;
-            font-weight: bold;
+            text-align: center;
         }
 
-        .stat-number {
-            font-size: 28px;
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
             margin-bottom: 5px;
         }
 
         .stat-label {
-            font-size: 12px;
+            font-size: 13px;
             opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-pic {
+                margin: 0 auto;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            background: #ddffdd;
+            border-left: 4px solid var(--accent);
+            color: #006600;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
         }
     </style>
 </head>
 <body>
     <!-- Header -->
     <header>
-        <div class="header-container">
-            <div class="header-title">
-                <h1>📚 พอร์ตโฟลิโอครูสัญญา</h1>
-                <div class="header-subtitle">ครูวิทยาศาสตร์ - โรงเรียนบัวเชดวิทยา</div>
-            </div>
+        <div class="header-content">
+            <div class="logo">📚 พอร์ตโฟลิโอครู</div>
             <nav>
-                <button class="tab-btn active" data-tab="home">🏠 หน้าแรก</button>
-                <button class="tab-btn" data-tab="upload">📤 อัปโหลด</button>
-                <button class="tab-btn" data-tab="photos">🖼️ ภาพถ่าย</button>
-                <button class="tab-btn" data-tab="videos">🎥 วิดีโอ</button>
-                <button class="tab-btn" data-tab="documents">📄 เอกสาร</button>
-                <button class="tab-btn" data-tab="about">👤 เกี่ยวกับ</button>
+                <button class="nav-btn active" onclick="showSection('home')">🏠 หน้าแรก</button>
+                <button class="nav-btn" onclick="showSection('profile')">👤 ประวัติ</button>
+                <button class="nav-btn" onclick="showSection('teaching')">📖 ผลงานสอน</button>
+                <button class="nav-btn" onclick="showSection('gallery')">🖼️ แกลเลอรี่</button>
+                <button class="nav-btn" onclick="showSection('documents')">📄 เอกสาร</button>
+                <button class="nav-btn" onclick="showSection('contact')">📞 ติดต่อ</button>
             </nav>
         </div>
     </header>
 
     <div class="container">
-
-        <!-- Home Tab -->
-        <div id="home" class="tab-content active">
-            <div class="home-hero">
-                <div class="hero-profile">👩‍🏫</div>
-                <h2>ครูสัญญา นาคเจือ</h2>
-                <div class="role">ครูวิทยาศาสตร์ | โรงเรียนบัวเชดวิทยา | สุรินทร์</div>
-                <p>ยินดีต้อนรับสู่พอร์ตโฟลิโอของครู ที่แสดงถึงการศึกษา ผลงาน และประสบการณ์ในการสอนวิทยาศาสตร์ แบบปฏิบัติการและ STEM education</p>
-            </div>
-
-            <div class="stats">
-                <div class="stat-box">
-                    <div class="stat-number" id="totalFiles">0</div>
-                    <div class="stat-label">ไฟล์ทั้งหมด</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number" id="totalPhotos">0</div>
-                    <div class="stat-label">ภาพถ่าย</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number" id="totalVideos">0</div>
-                    <div class="stat-label">วิดีโอ</div>
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <div class="card">
+                <div class="profile-card">
+                    <div class="profile-pic" id="profilePic" onclick="uploadProfilePic()">👩‍🏫</div>
+                    <div class="profile-info">
+                        <h2>ครูสัญญา นาคเจือ</h2>
+                        <p><strong>ตำแหน่ง:</strong> ครูวิทยาศาสตร์</p>
+                        <p><strong>โรงเรียน:</strong> โรงเรียนบัวเชดวิทยา จังหวัดสุรินทร์</p>
+                        <p><strong>ความเชี่ยวชาญ:</strong> STEM Education, Environmental Science, Active Learning</p>
+                        <button class="edit-btn" onclick="editProfile()">✏️ แก้ไขโปรไฟล์</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-icon">📊</div>
-                    <h3>ผลงานการสอน</h3>
-                    <p>แบบแผนการสอน บทเรียน และนวัตกรรมการเรียนรู้</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTeaching">0</div>
+                    <div class="stat-label">ผลงานการสอน</div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">🔬</div>
-                    <h3>โครงงาน STEM</h3>
-                    <p>ผลงานและกิจกรรมสำคัญของนักเรียน</p>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMedia">0</div>
+                    <div class="stat-label">สื่อและภาพ</div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">🏆</div>
-                    <h3>รางวัลและเกียรติ</h3>
-                    <p>ใบเกียรติบัตรและการยกย่องเชิดชู</p>
+                <div class="stat-card">
+                    <div class="stat-value" id="statDocuments">0</div>
+                    <div class="stat-label">เอกสาร</div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">📚</div>
-                    <h3>การศึกษาและอบรม</h3>
-                    <p>วุฒิการศึกษา ใบประกอบวิชาชีพ และการพัฒนาวิชาชีพ</p>
+                <div class="stat-card">
+                    <div class="stat-value" id="statGallery">0</div>
+                    <div class="stat-label">ชิ้นงาน</div>
                 </div>
             </div>
 
-            <div class="qr-section">
-                <h3>🔗 QR Code พอร์ตโฟลิโอ</h3>
-                <p style="font-size: 12px; color: var(--text-muted);">คัดลอก URL เพื่อแชร์กับบุคลากรอื่นๆ</p>
-                <input type="text" readonly value="https://teacher-portfolio.example.com" style="width: 100%; padding: 10px; margin-top: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px;">
+            <div class="card">
+                <h3>📋 ข้อมูลพอร์ต</h3>
+                <button class="download-btn" onclick="downloadPortfolio()">⬇️ ดาวน์โหลดข้อมูล (JSON)</button>
+                <button class="add-btn" onclick="uploadPortfolioData()">⬆️ อัปโหลดข้อมูล (JSON)</button>
+                <p style="margin-top: 15px; color: var(--text-light); font-size: 13px;">
+                    💡 ใช้ปุ่มเหล่านี้เพื่อ Backup ข้อมูลของคุณ หรือย้ายข้อมูลไปยังอุปกรณ์อื่น
+                </p>
             </div>
         </div>
 
-        <!-- Upload Tab -->
-        <div id="upload" class="tab-content">
-            <div class="upload-container">
-                <h2 class="section-title">📤 อัปโหลดไฟล์</h2>
-                
-                <div class="category-select">
-                    <label>หมวดหมู่:</label>
-                    <select id="categorySelect">
-                        <option value="photos">ภาพถ่าย</option>
-                        <option value="videos">วิดีโอ</option>
-                        <option value="documents">เอกสาร</option>
-                        <option value="certificates">เกียรติบัตร</option>
-                    </select>
-                </div>
+        <!-- Profile Section -->
+        <div id="profile" class="section">
+            <div class="card">
+                <h3>👤 ข้อมูลส่วนตัว</h3>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>ชื่อ-นามสกุล</label>
+                        <input type="text" id="fullName" value="ครูสัญญา นาคเจือ">
+                    </div>
+                    <div class="form-group">
+                        <label>ตำแหน่ง</label>
+                        <input type="text" id="position" value="ครูวิทยาศาสตร์">
+                    </div>
+                    <div class="form-group">
+                        <label>โรงเรียน</label>
+                        <input type="text" id="school" value="โรงเรียนบัวเชดวิทยา">
+                    </div>
+                    <div class="form-group">
+                        <label>จังหวัด</label>
+                        <input type="text" id="province" value="สุรินทร์">
+                    </div>
+                    <div class="form-group">
+                        <label>วุฒิการศึกษา</label>
+                        <textarea id="education" placeholder="เขียนข้อมูลวุฒิการศึกษา เช่น ปริญญาตรี ปริญญาโท ฯลฯ"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>ใบประกอบวิชาชีพ</label>
+                        <input type="text" id="license" placeholder="เลขที่ใบประกอบวิชาชีพ">
+                    </div>
+                    <div class="form-group">
+                        <label>ประสบการณ์สอน (ปี)</label>
+                        <input type="number" id="experience" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>เบอร์โทรศัพท์</label>
+                        <input type="tel" id="phone" placeholder="0XX-XXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>อีเมล</label>
+                        <input type="email" id="email" placeholder="your@email.com">
+                    </div>
+                    <button type="button" class="save-btn" onclick="saveProfile()">💾 บันทึกข้อมูล</button>
+                </form>
+            </div>
 
-                <div class="upload-input">
-                    <input type="file" id="fileInput" placeholder="เลือกไฟล์หรือลากวาง">
-                    <button onclick="uploadFile()">อัปโหลด</button>
-                </div>
+            <div class="card">
+                <h3>🎓 การอบรม/Professional Development</h3>
+                <div id="trainingList"></div>
+                <button class="add-btn" onclick="openTrainingModal()">➕ เพิ่มการอบรม</button>
+            </div>
 
-                <div id="uploadStatus" style="margin-top: 10px; font-size: 13px;"></div>
-
-                <h3 style="margin-top: 30px; color: var(--primary-color);">📁 ไฟล์ที่อัปโหลดไป</h3>
-                <div class="category-tabs">
-                    <button class="category-tab active" onclick="filterByCategory('all')">ทั้งหมด</button>
-                    <button class="category-tab" onclick="filterByCategory('photos')">ภาพถ่าย</button>
-                    <button class="category-tab" onclick="filterByCategory('videos')">วิดีโอ</button>
-                    <button class="category-tab" onclick="filterByCategory('documents')">เอกสาร</button>
-                </div>
-
-                <div class="files-list" id="filesList"></div>
+            <div class="card">
+                <h3>🏆 รางวัลและการยกย่องเชิดชู</h3>
+                <div id="awardsList"></div>
+                <button class="add-btn" onclick="openAwardModal()">➕ เพิ่มรางวัล</button>
             </div>
         </div>
 
-        <!-- Photos Tab -->
-        <div id="photos" class="tab-content">
-            <h2 class="section-title">🖼️ แกลเลอรี่ภาพถ่าย</h2>
-            <div class="gallery-grid" id="photosGallery"></div>
-        </div>
-
-        <!-- Videos Tab -->
-        <div id="videos" class="tab-content">
-            <h2 class="section-title">🎥 วิดีโอทำสอน</h2>
-            <div class="gallery-grid" id="videosGallery"></div>
-        </div>
-
-        <!-- Documents Tab -->
-        <div id="documents" class="tab-content">
-            <h2 class="section-title">📄 เอกสารและสารสนเทศ</h2>
-            <div class="files-list" id="documentsList"></div>
-        </div>
-
-        <!-- About Tab -->
-        <div id="about" class="tab-content">
-            <div class="info-cards">
-                <div class="info-card">
-                    <h4>🎓 การศึกษา</h4>
-                    <p>ระดับปริญญาตรี: วิทยาศาสตร์ศึกษา<br>
-                    ระดับปริญญาโท: หลักสูตรและการจัดการเรียนรู้</p>
-                </div>
-                <div class="info-card">
-                    <h4>🏢 ประสบการณ์</h4>
-                    <p>สอนวิทยาศาสตร์ระดับมัธยมศึกษา<br>
-                    ผู้เชี่ยวชาญด้าน STEM Education</p>
-                </div>
-                <div class="info-card">
-                    <h4>🎯 วิสัยทัศน์</h4>
-                    <p>พัฒนานักเรียนให้มีทักษะด้านวิทยาศาสตร์และการแก้ปัญหา</p>
-                </div>
-                <div class="info-card">
-                    <h4>💡 สนใจพิเศษ</h4>
-                    <p>การสอนแบบปฏิบัติการ | STEM Projects | Environmental Education</p>
-                </div>
-                <div class="info-card">
-                    <h4>📧 ติดต่อ</h4>
-                    <p>Email: sannya@buachedwittaya.ac.th<br>
-                    โทร: 0XX-XXX-XXXX</p>
-                </div>
-                <div class="info-card">
-                    <h4>🌐 ช่องทางอื่นๆ</h4>
-                    <p>Facebook | TikTok | YouTube</p>
-                </div>
+        <!-- Teaching Section -->
+        <div id="teaching" class="section">
+            <div class="card">
+                <h3>📖 ผลงานการสอน (Lesson Plans & Materials)</h3>
+                <div id="teachingList"></div>
+                <button class="add-btn" onclick="openTeachingModal()">➕ เพิ่มผลงาน</button>
             </div>
         </div>
 
+        <!-- Gallery Section -->
+        <div id="gallery" class="section">
+            <div class="card">
+                <h3>🖼️ แกลเลอรี่ภาพและวิดีโอ</h3>
+                <div class="file-upload" ondrop="handleGalleryDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <input type="file" id="galleryFileInput" multiple accept="image/*,video/*" onchange="handleGalleryUpload(event)">
+                    <div onclick="document.getElementById('galleryFileInput').click()" style="cursor: pointer;">
+                        📤 ลากวางไฟล์ที่นี่ หรือคลิกเลือกภาพ/วิดีโอ
+                    </div>
+                </div>
+                <div id="galleryGrid" class="gallery"></div>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div id="documents" class="section">
+            <div class="card">
+                <h3>📄 เก็บเอกสาร (PDF, Word, Excel)</h3>
+                <div class="file-upload" ondrop="handleDocumentDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <input type="file" id="documentFileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx" onchange="handleDocumentUpload(event)">
+                    <div onclick="document.getElementById('documentFileInput').click()" style="cursor: pointer;">
+                        📤 ลากวางไฟล์เอกสารที่นี่ หรือคลิกเลือก
+                    </div>
+                </div>
+                <div id="documentList"></div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="section">
+            <div class="card">
+                <h3>📞 ติดต่อ</h3>
+                <div style="font-size: 14px; line-height: 2;">
+                    <p><strong>ชื่อ:</strong> <span id="contactName">ครูสัญญา นาคเจือ</span></p>
+                    <p><strong>ตำแหน่ง:</strong> <span id="contactPosition">ครูวิทยาศาสตร์</span></p>
+                    <p><strong>โรงเรียน:</strong> <span id="contactSchool">โรงเรียนบัวเชดวิทยา จังหวัดสุรินทร์</span></p>
+                    <p><strong>เบอร์โทร:</strong> <span id="contactPhone">-</span></p>
+                    <p><strong>อีเมล:</strong> <span id="contactEmail">-</span></p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <footer>
-        <p>© 2025 ครูสัญญา นาคเจือ | โรงเรียนบัวเชดวิทยา | สุรินทร์</p>
-        <p style="font-size: 11px; margin-top: 5px;">เวบแอปพอร์ตโฟลิโอ - ใช้ได้บนโทรศัพท์และคอมพิวเตอร์</p>
-    </footer>
+    <!-- Modals -->
+    <div id="trainingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>เพิ่มการอบรม</h2>
+                <button class="close-btn" onclick="closeTrainingModal()">×</button>
+            </div>
+            <form id="trainingForm">
+                <div class="form-group">
+                    <label>ชื่อการอบรม</label>
+                    <input type="text" id="trainingName" required>
+                </div>
+                <div class="form-group">
+                    <label>หน่วยงาน</label>
+                    <input type="text" id="trainingOrg">
+                </div>
+                <div class="form-group">
+                    <label>วันที่</label>
+                    <input type="date" id="trainingDate">
+                </div>
+                <div class="form-group">
+                    <label>หมายเหตุ</label>
+                    <textarea id="trainingNote"></textarea>
+                </div>
+                <button type="button" class="save-btn" onclick="saveTraining()">บันทึก</button>
+                <button type="button" class="edit-btn" onclick="closeTrainingModal()" style="background: #999;">ยกเลิก</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="awardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>เพิ่มรางวัล</h2>
+                <button class="close-btn" onclick="closeAwardModal()">×</button>
+            </div>
+            <form id="awardForm">
+                <div class="form-group">
+                    <label>ชื่อรางวัล</label>
+                    <input type="text" id="awardName" required>
+                </div>
+                <div class="form-group">
+                    <label>หน่วยงานให้รางวัล</label>
+                    <input type="text" id="awardGiver">
+                </div>
+                <div class="form-group">
+                    <label>ปีที่ได้</label>
+                    <input type="number" id="awardYear" placeholder="พ.ศ.">
+                </div>
+                <div class="form-group">
+                    <label>รายละเอียด</label>
+                    <textarea id="awardDesc"></textarea>
+                </div>
+                <button type="button" class="save-btn" onclick="saveAward()">บันทึก</button>
+                <button type="button" class="edit-btn" onclick="closeAwardModal()" style="background: #999;">ยกเลิก</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="teachingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>เพิ่มผลงานการสอน</h2>
+                <button class="close-btn" onclick="closeTeachingModal()">×</button>
+            </div>
+            <form id="teachingForm">
+                <div class="form-group">
+                    <label>ชื่อบทเรียน</label>
+                    <input type="text" id="teachingTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>กลุ่มวิชา/ชั้นเรียน</label>
+                    <input type="text" id="teachingGrade">
+                </div>
+                <div class="form-group">
+                    <label>วันที่สอน</label>
+                    <input type="date" id="teachingDate">
+                </div>
+                <div class="form-group">
+                    <label>วธิการสอน</label>
+                    <textarea id="teachingMethod" placeholder="STEM, Active Learning, ฯลฯ"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ผลลัพธ์การเรียนรู้</label>
+                    <textarea id="teachingOutcome"></textarea>
+                </div>
+                <button type="button" class="save-btn" onclick="saveTeaching()">บันทึก</button>
+                <button type="button" class="edit-btn" onclick="closeTeachingModal()" style="background: #999;">ยกเลิก</button>
+            </form>
+        </div>
+    </div>
 
     <script>
-        // Data Storage (using localStorage for persistence)
-        let portfolioData = {
-            files: [],
-            settings: {
-                schoolName: 'โรงเรียนบัวเชดวิทยา',
-                teacherName: 'ครูสัญญา นาคเจือ',
-                subject: 'วิทยาศาสตร์'
-            }
+        // Data Storage
+        const db = {
+            profile: {
+                fullName: 'ครูสัญญา นาคเจือ',
+                position: 'ครูวิทยาศาสตร์',
+                school: 'โรงเรียนบัวเชดวิทยา',
+                province: 'สุรินทร์',
+                education: '',
+                license: '',
+                experience: 0,
+                phone: '',
+                email: ''
+            },
+            trainings: [],
+            awards: [],
+            teachings: [],
+            gallery: [],
+            documents: [],
+            profilePic: null
         };
 
-        // Load data from localStorage
+        // Load Data from localStorage
         function loadData() {
-            const saved = localStorage.getItem('portfolioData');
-            if (saved) {
-                portfolioData = JSON.parse(saved);
+            const stored = localStorage.getItem('teacherPortfolio');
+            if (stored) {
+                try {
+                    Object.assign(db, JSON.parse(stored));
+                } catch(e) {
+                    console.error('Failed to load data:', e);
+                }
             }
-            updateDisplay();
+            updateUI();
         }
 
-        // Save data to localStorage
+        // Save Data to localStorage
         function saveData() {
-            localStorage.setItem('portfolioData', JSON.stringify(portfolioData));
+            localStorage.setItem('teacherPortfolio', JSON.stringify(db));
+            showSuccessMessage('บันทึกข้อมูลสำเร็จ ✓');
         }
 
-        // Tab Navigation
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                e.target.classList.add('active');
-                const tabId = e.target.getAttribute('data-tab');
-                document.getElementById(tabId).classList.add('active');
-            });
-        });
-
-        // Upload File
-        function uploadFile() {
-            const fileInput = document.getElementById('fileInput');
-            const category = document.getElementById('categorySelect').value;
-            const status = document.getElementById('uploadStatus');
-
-            if (!fileInput.files.length) {
-                status.innerHTML = '⚠️ กรุณาเลือกไฟล์ก่อน';
-                status.style.color = '#ff6b6b';
-                return;
-            }
-
-            const file = fileInput.files[0];
-            const reader = new FileReader();
-
-            reader.onload = function(e) {
-                const fileObj = {
-                    id: Date.now(),
-                    name: file.name,
-                    size: (file.size / 1024).toFixed(2) + ' KB',
-                    category: category,
-                    data: e.target.result,
-                    uploadDate: new Date().toLocaleDateString('th-TH')
-                };
-
-                portfolioData.files.push(fileObj);
-                saveData();
-                updateDisplay();
-
-                status.innerHTML = '✅ อัปโหลดสำเร็จ!';
-                status.style.color = '#2fb878';
-                fileInput.value = '';
-
-                setTimeout(() => {
-                    status.innerHTML = '';
-                }, 3000);
-            };
-
-            reader.readAsDataURL(file);
-        }
-
-        // Filter by Category
-        function filterByCategory(category) {
-            document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+        // UI Functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
             event.target.classList.add('active');
-
-            const filtered = category === 'all' 
-                ? portfolioData.files 
-                : portfolioData.files.filter(f => f.category === category);
-
-            displayFiles(filtered);
         }
 
-        // Display Files
-        function displayFiles(files) {
-            const filesList = document.getElementById('filesList');
-            filesList.innerHTML = '';
+        function showSuccessMessage(msg) {
+            const success = document.createElement('div');
+            success.className = 'success-message';
+            success.textContent = msg;
+            document.querySelector('.container').insertBefore(success, document.querySelector('.container').firstChild);
+            setTimeout(() => success.remove(), 3000);
+        }
 
-            if (files.length === 0) {
-                filesList.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 30px;">ยังไม่มีไฟล์ที่อัปโหลด</p>';
-                return;
+        // Profile Functions
+        function editProfile() {
+            showSection('profile');
+            document.querySelector('[onclick="showSection(\'profile\')"]').click();
+        }
+
+        function saveProfile() {
+            db.profile = {
+                fullName: document.getElementById('fullName').value,
+                position: document.getElementById('position').value,
+                school: document.getElementById('school').value,
+                province: document.getElementById('province').value,
+                education: document.getElementById('education').value,
+                license: document.getElementById('license').value,
+                experience: document.getElementById('experience').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value
+            };
+            saveData();
+            updateUI();
+        }
+
+        function uploadProfilePic() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    db.profilePic = evt.target.result;
+                    saveData();
+                    updateUI();
+                };
+                reader.readAsDataURL(file);
+            };
+            input.click();
+        }
+
+        // Training Functions
+        function openTrainingModal() {
+            document.getElementById('trainingModal').classList.add('active');
+        }
+
+        function closeTrainingModal() {
+            document.getElementById('trainingModal').classList.remove('active');
+            document.getElementById('trainingForm').reset();
+        }
+
+        function saveTraining() {
+            const training = {
+                id: Date.now(),
+                name: document.getElementById('trainingName').value,
+                org: document.getElementById('trainingOrg').value,
+                date: document.getElementById('trainingDate').value,
+                note: document.getElementById('trainingNote').value
+            };
+            db.trainings.push(training);
+            saveData();
+            updateUI();
+            closeTrainingModal();
+        }
+
+        function deleteTraining(id) {
+            db.trainings = db.trainings.filter(t => t.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        // Award Functions
+        function openAwardModal() {
+            document.getElementById('awardModal').classList.add('active');
+        }
+
+        function closeAwardModal() {
+            document.getElementById('awardModal').classList.remove('active');
+            document.getElementById('awardForm').reset();
+        }
+
+        function saveAward() {
+            const award = {
+                id: Date.now(),
+                name: document.getElementById('awardName').value,
+                giver: document.getElementById('awardGiver').value,
+                year: document.getElementById('awardYear').value,
+                desc: document.getElementById('awardDesc').value
+            };
+            db.awards.push(award);
+            saveData();
+            updateUI();
+            closeAwardModal();
+        }
+
+        function deleteAward(id) {
+            db.awards = db.awards.filter(a => a.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        // Teaching Functions
+        function openTeachingModal() {
+            document.getElementById('teachingModal').classList.add('active');
+        }
+
+        function closeTeachingModal() {
+            document.getElementById('teachingModal').classList.remove('active');
+            document.getElementById('teachingForm').reset();
+        }
+
+        function saveTeaching() {
+            const teaching = {
+                id: Date.now(),
+                title: document.getElementById('teachingTitle').value,
+                grade: document.getElementById('teachingGrade').value,
+                date: document.getElementById('teachingDate').value,
+                method: document.getElementById('teachingMethod').value,
+                outcome: document.getElementById('teachingOutcome').value
+            };
+            db.teachings.push(teaching);
+            saveData();
+            updateUI();
+            closeTeachingModal();
+        }
+
+        function deleteTeaching(id) {
+            db.teachings = db.teachings.filter(t => t.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        // Gallery Functions
+        function handleGalleryUpload(e) {
+            const files = e.target.files;
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const item = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        data: evt.target.result,
+                        type: file.type
+                    };
+                    db.gallery.push(item);
+                    saveData();
+                    updateUI();
+                };
+                reader.readAsDataURL(file);
             }
-
-            files.forEach(file => {
-                const div = document.createElement('div');
-                div.className = 'file-item';
-
-                let icon = '📄';
-                if (file.category === 'photos') icon = '🖼️';
-                if (file.category === 'videos') icon = '🎥';
-                if (file.category === 'certificates') icon = '🏆';
-
-                div.innerHTML = `
-                    <div class="file-icon">${icon}</div>
-                    <div class="file-name">${file.name.substring(0, 20)}</div>
-                    <div class="file-size">${file.size}</div>
-                    <div class="file-actions">
-                        <button class="file-btn btn-download" onclick="downloadFile(${file.id})">ดาวน์โหลด</button>
-                        <button class="file-btn btn-delete" onclick="deleteFile(${file.id})">ลบ</button>
-                    </div>
-                `;
-
-                filesList.appendChild(div);
-            });
         }
 
-        // Download File
-        function downloadFile(fileId) {
-            const file = portfolioData.files.find(f => f.id === fileId);
-            if (file) {
+        function handleGalleryDrop(e) {
+            e.preventDefault();
+            document.querySelector('.file-upload').classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            document.getElementById('galleryFileInput').files = files;
+            handleGalleryUpload({target: document.getElementById('galleryFileInput')});
+        }
+
+        function deleteGalleryItem(id) {
+            db.gallery = db.gallery.filter(g => g.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        function downloadGalleryItem(id) {
+            const item = db.gallery.find(g => g.id === id);
+            if (item) {
                 const link = document.createElement('a');
-                link.href = file.data;
-                link.download = file.name;
+                link.href = item.data;
+                link.download = item.name;
                 link.click();
             }
         }
 
-        // Delete File
-        function deleteFile(fileId) {
-            if (confirm('คุณแน่ใจหรือ?')) {
-                portfolioData.files = portfolioData.files.filter(f => f.id !== fileId);
-                saveData();
-                updateDisplay();
+        // Document Functions
+        function handleDocumentUpload(e) {
+            const files = e.target.files;
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const item = {
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        data: evt.target.result,
+                        size: (file.size / 1024).toFixed(2) + ' KB'
+                    };
+                    db.documents.push(item);
+                    saveData();
+                    updateUI();
+                };
+                reader.readAsDataURL(file);
             }
         }
 
-        // Update Display
-        function updateDisplay() {
+        function handleDocumentDrop(e) {
+            e.preventDefault();
+            document.querySelector('.file-upload').classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            document.getElementById('documentFileInput').files = files;
+            handleDocumentUpload({target: document.getElementById('documentFileInput')});
+        }
+
+        function deleteDocument(id) {
+            db.documents = db.documents.filter(d => d.id !== id);
+            saveData();
+            updateUI();
+        }
+
+        function downloadDocument(id) {
+            const item = db.documents.find(d => d.id === id);
+            if (item) {
+                const link = document.createElement('a');
+                link.href = item.data;
+                link.download = item.name;
+                link.click();
+            }
+        }
+
+        // Drag handlers
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        // Download Portfolio Data
+        function downloadPortfolio() {
+            const data = JSON.stringify(db, null, 2);
+            const blob = new Blob([data], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `portfolio_${db.profile.fullName}_${new Date().getTime()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Upload Portfolio Data
+        function uploadPortfolioData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const imported = JSON.parse(evt.target.result);
+                        Object.assign(db, imported);
+                        saveData();
+                        updateUI();
+                        showSuccessMessage('อัปโหลดข้อมูลสำเร็จ ✓');
+                    } catch(err) {
+                        alert('ไฟล์ไม่ถูกต้อง');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Update UI
+        function updateUI() {
+            // Update Profile Display
+            const p = db.profile;
+            document.getElementById('fullName').value = p.fullName;
+            document.getElementById('position').value = p.position;
+            document.getElementById('school').value = p.school;
+            document.getElementById('province').value = p.province;
+            document.getElementById('education').value = p.education;
+            document.getElementById('license').value = p.license;
+            document.getElementById('experience').value = p.experience;
+            document.getElementById('phone').value = p.phone;
+            document.getElementById('email').value = p.email;
+
+            if (db.profilePic) {
+                document.getElementById('profilePic').style.backgroundImage = `url(${db.profilePic})`;
+                document.getElementById('profilePic').style.backgroundSize = 'cover';
+                document.getElementById('profilePic').textContent = '';
+            }
+
+            // Update Contact Section
+            document.getElementById('contactName').textContent = p.fullName;
+            document.getElementById('contactPosition').textContent = p.position;
+            document.getElementById('contactSchool').textContent = `${p.school} จังหวัด${p.province}`;
+            document.getElementById('contactPhone').textContent = p.phone || '-';
+            document.getElementById('contactEmail').textContent = p.email || '-';
+
             // Update Stats
-            document.getElementById('totalFiles').textContent = portfolioData.files.length;
-            document.getElementById('totalPhotos').textContent = portfolioData.files.filter(f => f.category === 'photos').length;
-            document.getElementById('totalVideos').textContent = portfolioData.files.filter(f => f.category === 'videos').length;
+            document.getElementById('statTeaching').textContent = db.teachings.length;
+            document.getElementById('statMedia').textContent = db.gallery.length;
+            document.getElementById('statDocuments').textContent = db.documents.length;
+            document.getElementById('statGallery').textContent = (db.gallery.length + db.documents.length);
 
-            // Update Photos Gallery
-            const photos = portfolioData.files.filter(f => f.category === 'photos');
-            const photosGallery = document.getElementById('photosGallery');
-            photosGallery.innerHTML = photos.length ? '' : '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 30px;">ยังไม่มีภาพถ่าย</p>';
-            
-            photos.forEach(photo => {
-                const div = document.createElement('div');
-                div.className = 'gallery-item';
-                div.innerHTML = `<img src="${photo.data}" alt="${photo.name}" style="cursor: pointer;" onclick="alert('${photo.name}\\n${photo.uploadDate}')">`;
-                photosGallery.appendChild(div);
-            });
+            // Update Training List
+            document.getElementById('trainingList').innerHTML = db.trainings.length > 0 
+                ? db.trainings.map(t => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <div class="list-item-name">🏫 ${t.name}</div>
+                            <div class="list-item-desc">${t.org} | ${t.date}</div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button onclick="deleteTraining(${t.id})">🗑️ ลบ</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state"><div class="empty-state-icon">📚</div><p>ยังไม่มีข้อมูล</p></div>';
 
-            // Update Videos Gallery
-            const videos = portfolioData.files.filter(f => f.category === 'videos');
-            const videosGallery = document.getElementById('videosGallery');
-            videosGallery.innerHTML = videos.length ? '' : '<p style="grid-column: 1/-1; text-align: center; color: #999; padding: 30px;">ยังไม่มีวิดีโอ</p>';
-            
-            videos.forEach(video => {
-                const div = document.createElement('div');
-                div.className = 'gallery-item';
-                div.innerHTML = `
-                    <div class="gallery-placeholder">🎥</div>
-                `;
-                videosGallery.appendChild(div);
-            });
+            // Update Awards List
+            document.getElementById('awardsList').innerHTML = db.awards.length > 0
+                ? db.awards.map(a => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <div class="list-item-name">🏆 ${a.name}</div>
+                            <div class="list-item-desc">${a.giver} | ${a.year}</div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button onclick="deleteAward(${a.id})">🗑️ ลบ</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state"><div class="empty-state-icon">🎖️</div><p>ยังไม่มีข้อมูล</p></div>';
 
-            // Update Files List
-            displayFiles(portfolioData.files);
+            // Update Teaching List
+            document.getElementById('teachingList').innerHTML = db.teachings.length > 0
+                ? db.teachings.map(t => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <div class="list-item-name">📖 ${t.title}</div>
+                            <div class="list-item-desc">ชั้น: ${t.grade} | ${t.date}</div>
+                            <div class="list-item-desc" style="margin-top: 5px;">วธิสอน: ${t.method}</div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button onclick="deleteTeaching(${t.id})">🗑️ ลบ</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state"><div class="empty-state-icon">📝</div><p>ยังไม่มีข้อมูล</p></div>';
+
+            // Update Gallery
+            document.getElementById('galleryGrid').innerHTML = db.gallery.length > 0
+                ? db.gallery.map(g => `
+                    <div class="gallery-item">
+                        ${g.type.startsWith('image/') 
+                            ? `<img src="${g.data}" alt="${g.name}">`
+                            : `<video src="${g.data}" style="width:100%;height:150px;object-fit:cover;"></video>`}
+                        <div class="gallery-item-info">
+                            <div class="gallery-item-name">${g.name}</div>
+                        </div>
+                        <div class="gallery-item-actions">
+                            <button onclick="downloadGalleryItem(${g.id})">⬇️</button>
+                            <button class="delete-btn" onclick="deleteGalleryItem(${g.id})">🗑️</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state" style="grid-column: 1/-1;"><div class="empty-state-icon">📸</div><p>ยังไม่มีภาพ</p></div>';
+
+            // Update Document List
+            document.getElementById('documentList').innerHTML = db.documents.length > 0
+                ? db.documents.map(d => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <div class="list-item-name">📄 ${d.name}</div>
+                            <div class="list-item-desc">${d.size}</div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button onclick="downloadDocument(${d.id})">⬇️ ดาวน์โหลด</button>
+                            <button class="delete-btn" onclick="deleteDocument(${d.id})">🗑️ ลบ</button>
+                        </div>
+                    </div>
+                `).join('')
+                : '<div class="empty-state"><div class="empty-state-icon">📋</div><p>ยังไม่มีเอกสาร</p></div>';
         }
 
         // Initialize
-        window.addEventListener('load', loadData);
-
-        // Drag and Drop
-        document.getElementById('fileInput').addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.target.style.backgroundColor = '#e8f4f8';
-        });
-
-        document.getElementById('fileInput').addEventListener('dragleave', (e) => {
-            e.target.style.backgroundColor = 'white';
-        });
-
-        document.getElementById('fileInput').addEventListener('drop', (e) => {
-            e.preventDefault();
-            e.target.style.backgroundColor = 'white';
-            if (e.dataTransfer.files.length) {
-                document.getElementById('fileInput').files = e.dataTransfer.files;
-            }
-        });
+        loadData();
     </script>
 </body>
 </html>
